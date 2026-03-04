@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Student Feedback</title>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 0;
+        background-color: #f4f4f9;
+        color: #333;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+    }
+
+    h2 {
+        color: #4CAF50;
+    }
+
+    form {
+        background: #fff;
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        width: 100%;
+        max-width: 400px;
+    }
+
+    input, textarea {
+        width: 100%;
+        padding: 10px;
+        margin: 10px 0;
+        border: 1px solid #ccc;
+        border-radius: 5px;
+        font-size: 16px;
+    }
+
+    button {
+        background-color: #4CAF50;
+        color: white;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 16px;
+        width: 100%;
+    }
+
+    button:hover {
+        background-color: #45a049;
+    }
+
+    a {
+        color: #4CAF50;
+        text-decoration: none;
+        font-size: 16px;
+        display: block;
+        text-align: center;
+        margin-top: 10px;
+    }
+
+    a:hover {
+        text-decoration: underline;
+    }
+</style>
+</head>
+
+<body>
+
+<h2>Student Feedback Form</h2>
+
+<form onsubmit="submitFeedback(event)">
+    <input id="name" placeholder="Name" required><br>
+
+    <input id="rating" placeholder="Rating (1-5)" type="number" min="1" max="5" required><br>
+
+    <textarea id="comment" placeholder="Comment" rows="4" required></textarea><br>
+
+    <button type="submit">Submit</button>
+</form>
+
+<a href="feedback.html">View Feedback</a>
+
+<script>
+function submitFeedback(event) {
+    event.preventDefault(); // Prevent form from reloading the page
+
+    const name = document.getElementById("name").value;
+    const rating = document.getElementById("rating").value;
+    const comment = document.getElementById("comment").value;
+
+    fetch("http://localhost:3000/feedback", {
+        method: "POST",
+        headers: {
+            "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name, rating, comment })
+    })
+    .then(res => {
+        if (res.ok) {
+            alert("Feedback Submitted Successfully");
+            document.querySelector("form").reset(); // Clear the form
+        } else {
+            alert("Failed to Submit Feedback");
+        }
+    })
+    .catch(err => {
+        alert("An error occurred: " + err.message);
+    });
+}
+</script>
+
+</body>
+</html>
